@@ -4,6 +4,7 @@ export default defineConfig({
   worker: defineWorker({
     name: "leadflow",
     entrypoint: "vinext/server/fetch-handler",
+    domains: ["leadflow.playernotk.me"],
     compatibilityDate: "2026-12-01",
     assets: {
       htmlHandling: "none",
