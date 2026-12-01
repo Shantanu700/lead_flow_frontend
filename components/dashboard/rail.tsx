@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 import { initials } from "@/lib/format"
 import { NAV, ic } from "@/components/dashboard/icons"
 
-gsap.registerPlugin(useGSAP, Flip)
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, Flip)
 
 // Dev only: reach GSAP from the browser console, e.g. slow motion with
 // gsap.globalTimeline.timeScale(0.2). Not shipped in production builds.

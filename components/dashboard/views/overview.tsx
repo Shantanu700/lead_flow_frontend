@@ -16,7 +16,7 @@ import { Hero, Title } from "@/components/dashboard/hero"
 import { ic, sm } from "@/components/dashboard/icons"
 import { LeadTable } from "@/components/dashboard/lead-table"
 
-gsap.registerPlugin(useGSAP, Flip)
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, Flip)
 
 // Dev only: reach GSAP from the browser console, e.g. slow motion with
 // gsap.globalTimeline.timeScale(0.2). Not shipped in production builds.

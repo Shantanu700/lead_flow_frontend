@@ -20,7 +20,7 @@ import teamPhoto from "@/public/auth/team.jpg"
 import { DOT, EXAMPLE_LEADS, FOLLOWS, LIVE, STAGE_COUNTS } from "./data"
 import { Roll, countUp, scrollToId } from "./motion"
 
-gsap.registerPlugin(useGSAP, Flip, ScrollTrigger)
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, Flip, ScrollTrigger)
 
 // What the product is, not invented results.
 const FACTS = [
