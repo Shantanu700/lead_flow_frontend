@@ -22,6 +22,9 @@ const eslintConfig = defineConfig([
     // Design-sync build output (gitignored).
     "ds-bundle/**",
     "dist/**",
+    // vinext / Cloudflare build output (gitignored).
+    ".cloudflare/**",
+    ".vinext/**",
   ]),
 ]);
 

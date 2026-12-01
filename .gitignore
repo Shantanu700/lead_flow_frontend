@@ -58,3 +58,5 @@ certificates/
 /.claude/
 /.design-sync/
 /skills-lock.json
+.vinext/
+.cloudflare/

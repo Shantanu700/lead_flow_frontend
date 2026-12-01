@@ -26,7 +26,7 @@ import {
 } from "./data"
 import { Line, Roll, countUp } from "./motion"
 
-gsap.registerPlugin(useGSAP, Flip, ScrollTrigger)
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, Flip, ScrollTrigger)
 
 const SMAX = Math.max(...STAGE_COUNTS.map(([, n]) => n))
 const PIPE_TOTAL = 184200

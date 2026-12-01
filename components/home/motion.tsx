@@ -7,7 +7,7 @@ import gsap from "gsap"
 import { reduceMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
-gsap.registerPlugin(useGSAP)
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP)
 
 /** Text that rolls when it changes, like the dashboard's data-roll: the old
  *  value slides up out of a mask while the new one rises into it (0.45s). */

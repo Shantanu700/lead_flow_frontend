@@ -9,7 +9,7 @@ import { CommandPalette } from "@/components/command-palette"
 import { cn } from "@/lib/utils"
 import { DOT } from "@/lib/leads"
 
-gsap.registerPlugin(useGSAP, Flip)
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, Flip)
 
 // Dev only: reach GSAP from the browser console, e.g. slow motion with
 // gsap.globalTimeline.timeScale(0.2). Not shipped in production builds.

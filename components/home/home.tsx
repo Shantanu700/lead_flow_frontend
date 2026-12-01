@@ -19,7 +19,7 @@ import { ArrowLink, Hero } from "./hero"
 import { Line, countUp, scrollToId } from "./motion"
 import { Tour } from "./tour"
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+if (typeof window !== "undefined") gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 /** Header buttons are the notch's at this scale (44px vs 64px). */
 const S = 44 / 64

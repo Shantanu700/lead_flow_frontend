@@ -136,6 +136,19 @@ bun run format        # Prettier
 bun run openapi-ts    # regenerate src/client/ from the running backend's schema (never edit it by hand)
 ```
 
+## Deploy (Cloudflare Workers)
+
+The app builds for Workers with [vinext](https://github.com/cloudflare/vinext) (`vite.config.ts`, `cloudflare.config.ts`); `bun run dev` with Next.js still works for local development. The API runs on Render (see the backend README).
+
+```bash
+bunx cf auth login                                                  # once
+BACKEND_URL=https://<render-service>.onrender.com bun run deploy:vinext
+```
+
+With `BACKEND_URL` set, the Worker proxies `/api/` and `/core/` to Django and the browser calls its own origin, so the session cookie stays first-party without a custom domain. Put the Worker's URL (`https://leadflow.<subdomain>.workers.dev`) in the backend's `CSRF_TRUSTED_ORIGINS` and `CORS_ALLOWED_ORIGINS` on Render. Without `BACKEND_URL` the build calls `NEXT_PUBLIC_API_URL` directly, which only suits local use.
+
+Preview the Worker locally: `BACKEND_URL=http://localhost:8010 bun run build:vinext && bun run start:vinext`.
+
 ## Project structure
 
 ```text
