@@ -145,7 +145,7 @@ bunx cf auth login                                                  # once
 BACKEND_URL=https://<render-service>.onrender.com bun run deploy:vinext
 ```
 
-With `BACKEND_URL` set, the Worker proxies `/api/` and `/core/` to Django and the browser calls its own origin, so the session cookie stays first-party without a custom domain. Put the Worker's URL (`https://leadflow.<subdomain>.workers.dev`) in the backend's `CSRF_TRUSTED_ORIGINS` and `CORS_ALLOWED_ORIGINS` on Render. Without `BACKEND_URL` the build calls `NEXT_PUBLIC_API_URL` directly, which only suits local use.
+With `BACKEND_URL` set, the Worker proxies `/api/` and `/core/` to Django and the browser calls its own origin, so the session cookie stays first-party without a custom domain. The Worker is served at `https://leadflow.playernotk.me` (`domains` in `cloudflare.config.ts`; its `workers.dev` URL is off). Put that origin in the backend's `CSRF_TRUSTED_ORIGINS` and `CORS_ALLOWED_ORIGINS` on Render. Without `BACKEND_URL` the build calls `NEXT_PUBLIC_API_URL` directly, which only suits local use.
 
 Preview the Worker locally: `BACKEND_URL=http://localhost:8010 bun run build:vinext && bun run start:vinext`.
 
